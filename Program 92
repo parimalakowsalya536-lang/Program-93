@@ -1,0 +1,33 @@
+# Stack to store text history for undo
+undo_stack = []
+
+# Current text in editor
+current_text = ""
+
+def add_text(text):
+    global current_text
+    undo_stack.append(current_text)  # Save current state
+    current_text += text
+    print(f"After adding: '{current_text}'")
+
+def delete_text(n):
+    global current_text
+    undo_stack.append(current_text)  # Save current state
+    current_text = current_text[:-n]
+    print(f"After deleting: '{current_text}'")
+
+def undo():
+    global current_text
+    if undo_stack:
+        current_text = undo_stack.pop()  # Revert to previous state
+        print(f"After undo: '{current_text}'")
+    else:
+        print("Nothing to undo!")
+
+# Real-time operations
+add_text("Hello")
+add_text(" World")
+delete_text(6)
+undo()
+undo()
+undo()
